@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="dashboard-card">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Student Workspace</p>
+          <h1>Experiment Submission Dashboard</h1>
+          <p id="studentIdentity" class="helper-text no-margin"></p>
+        </div>
+        <span class="role-badge student-role">Student</span>
+      </header>
+
+      <nav class="page-nav" aria-label="Dashboard navigation">
+        <button id="studentChangePasswordBtn" type="button" class="ghost-btn">Change Password</button>
+        <button id="studentLogoutBtn" type="button" class="ghost-btn">Logout</button>
+      </nav>
+
+      <section class="status-strip" aria-label="Available status states">
+        <span class="status-badge pending">Pending</span>
+        <span class="status-badge submitted">Submitted</span>
+        <span class="status-badge review">Under Review</span>
+        <span class="status-badge evaluated">Evaluated</span>
+        <span class="status-badge late">Late</span>
+      </section>
+
+      <section class="content-card">
+        <div class="toolbar">
+          <div>
+            <h2>Submit Experiment Report</h2>
+            <p class="helper-text no-margin">Your student account identity is used automatically for every submission.</p>
+          </div>
+        </div>
+
+        <form id="studentForm" class="form-grid" novalidate>
+          <div class="field">
+            <label for="subjectSelect">Subject</label>
+            <select id="subjectSelect" required>
+              <option value="">Select Subject</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="experimentSelect">Experiment Number</label>
+            <select id="experimentSelect" required>
+              <option value="">Select Experiment</option>
+            </select>
+          </div>
+
+          <div class="field field-span">
+            <label>Experiment Details</label>
+            <div id="experimentDetailsCard" class="info-card">
+              <p id="experimentDetailsText" class="helper-text no-margin">Admin-added experiment details will appear here.</p>
+            </div>
+          </div>
+
+          <div class="field field-span">
+            <label for="fileInput">Upload Report (.pdf, .docx)</label>
+            <input id="fileInput" type="file" accept=".pdf,.docx" required />
+          </div>
+
+          <div class="actions-row field-span">
+            <button id="submitBtn" type="submit" class="primary-btn">Submit</button>
+          </div>
+        </form>
+
+        <p id="studentFormMessage" class="helper-text" role="status" aria-live="polite"></p>
+        <p class="helper-text no-margin">Choose a subject and experiment to see your current status before uploading.</p>
+        <p id="resubmissionText" class="helper-text hidden">Resubmission allowed only if faculty unlocks</p>
+      </section>
+
+      <section class="content-card">
+        <div class="toolbar">
+          <div>
+            <h2>Notification Center</h2>
+            <p class="helper-text no-margin">Marks updates and evaluation alerts will appear here for your account.</p>
+          </div>
+          <button id="markNotificationsReadBtn" type="button" class="ghost-btn">Mark All Seen</button>
+        </div>
+        <p id="notificationSummary" class="helper-text no-margin"></p>
+        <div id="studentNotificationsList" class="notification-list"></div>
+      </section>
+
+      <section class="panel-grid">
+        <article class="content-card">
+          <h2>Submission Confirmation</h2>
+          <dl class="detail-list">
+            <div>
+              <dt>Student</dt>
+              <dd id="confirmStudent">-</dd>
+            </div>
+            <div>
+              <dt>Uploaded File</dt>
+              <dd id="confirmFile">Not submitted</dd>
+            </div>
+            <div>
+              <dt>Submitted At</dt>
+              <dd id="confirmTime">-</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd id="confirmStatus"><span class="status-badge pending">Pending</span></dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="content-card">
+          <h2>Marks View</h2>
+          <div class="marks-grid">
+            <p>Criterion 1 <strong id="mark1">Pending</strong></p>
+            <p>Criterion 2 <strong id="mark2">Pending</strong></p>
+            <p>Criterion 3 <strong id="mark3">Pending</strong></p>
+            <p>Total <strong id="markTotal">Pending</strong></p>
+          </div>
+          <div class="remarks-panel">
+            <h3>Faculty Remarks</h3>
+            <p id="studentRemarks">Pending</p>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <div id="studentPasswordModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="studentPasswordTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Account Security</p>
+          <h2 id="studentPasswordTitle">Change Password</h2>
+        </div>
+        <button id="closeStudentPasswordModalBtn" type="button" class="ghost-btn">Close</button>
+      </div>
+
+      <form id="studentPasswordForm" class="evaluation-form" novalidate>
+        <div class="field">
+          <label for="studentCurrentPasswordInput">Current Password</label>
+          <input id="studentCurrentPasswordInput" type="password" required />
+        </div>
+        <div class="field">
+          <label for="studentNewPasswordInput">New Password</label>
+          <input id="studentNewPasswordInput" type="password" required />
+        </div>
+        <div class="field">
+          <label for="studentConfirmPasswordInput">Confirm New Password</label>
+          <input id="studentConfirmPasswordInput" type="password" required />
+        </div>
+        <div class="actions-row">
+          <button type="submit" class="primary-btn">Save Password</button>
+        </div>
+        <p id="studentPasswordMessage" class="helper-text" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="student.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Submissions</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="dashboard-card">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Admin Module</p>
+          <h1>Submission Management</h1>
+          <p id="adminIdentity" class="helper-text no-margin"></p>
+        </div>
+        <span class="role-badge admin-role">Admin</span>
+      </header>
+
+      <nav class="page-nav" aria-label="Dashboard navigation">
+        <button id="adminMenuBtn" type="button" class="ghost-btn admin-menu-btn" aria-expanded="false" aria-controls="adminDrawerOverlay">
+          <span class="hamburger-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span>Menu</span>
+        </button>
+        <button id="adminChangePasswordBtn" type="button" class="ghost-btn">Change Password</button>
+        <button id="adminLogoutBtn" type="button" class="ghost-btn">Logout</button>
+      </nav>
+
+      <article class="content-card">
+        <div class="toolbar">
+          <div>
+            <h2>Submission Controls</h2>
+            <p class="helper-text no-margin">Review files, unlock reuploads, and remove incorrect submissions from one clear page.</p>
+          </div>
+          <button id="adminExportBtn" type="button" class="primary-btn">Export Excel File</button>
+        </div>
+        <p id="adminBanner" class="helper-text" role="status" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Roll No</th>
+                <th>Subject / Experiment</th>
+                <th>File</th>
+                <th>Similarity</th>
+                <th>Status</th>
+                <th>Reupload</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminSubmissionsBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div id="adminDrawerOverlay" class="admin-drawer-overlay" aria-hidden="true">
+    <aside class="admin-drawer" role="dialog" aria-modal="true" aria-labelledby="adminDrawerTitle">
+      <div class="admin-drawer-header">
+        <div>
+          <p class="eyebrow">Navigation</p>
+          <h2 id="adminDrawerTitle">Admin Pages</h2>
+        </div>
+        <button id="closeAdminDrawerBtn" type="button" class="ghost-btn">Close</button>
+      </div>
+
+      <nav class="admin-drawer-nav" aria-label="Admin pages">
+        <a class="admin-drawer-link" data-page="overview" href="admin.html">Overview</a>
+        <a class="admin-drawer-link" data-page="experiments" href="admin-experiments.html">Experiments</a>
+        <a class="admin-drawer-link" data-page="access" href="admin-access.html">Subjects & Faculty</a>
+        <a class="admin-drawer-link" data-page="users" href="admin-users.html">Users</a>
+        <a class="admin-drawer-link" data-page="submissions" href="admin-submissions.html">Submissions</a>
+      </nav>
+    </aside>
+  </div>
+
+  <div id="adminPasswordModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="adminPasswordTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Account Security</p>
+          <h2 id="adminPasswordTitle">Change Password</h2>
+        </div>
+        <button id="closeAdminPasswordModalBtn" type="button" class="ghost-btn">Close</button>
+      </div>
+
+      <form id="adminPasswordForm" class="evaluation-form" novalidate>
+        <div class="field">
+          <label for="adminCurrentPasswordInput">Current Password</label>
+          <input id="adminCurrentPasswordInput" type="password" required />
+        </div>
+        <div class="field">
+          <label for="adminNewPasswordInput">New Password</label>
+          <input id="adminNewPasswordInput" type="password" required />
+        </div>
+        <div class="field">
+          <label for="adminConfirmPasswordInput">Confirm New Password</label>
+          <input id="adminConfirmPasswordInput" type="password" required />
+        </div>
+        <div class="actions-row">
+          <button type="submit" class="primary-btn">Save Password</button>
+        </div>
+        <p id="adminPasswordMessage" class="helper-text" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="admin-shell.js"></script>
+  <script src="admin-submissions.js"></script>
+</body>
+</html>

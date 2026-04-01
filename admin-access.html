@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Subjects & Faculty</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="dashboard-card">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Admin Module</p>
+          <h1>Subjects & Faculty Access</h1>
+          <p id="adminIdentity" class="helper-text no-margin"></p>
+        </div>
+        <span class="role-badge admin-role">Admin</span>
+      </header>
+
+      <nav class="page-nav" aria-label="Dashboard navigation">
+        <button id="adminMenuBtn" type="button" class="ghost-btn admin-menu-btn" aria-expanded="false" aria-controls="adminDrawerOverlay">
+          <span class="hamburger-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span>Menu</span>
+        </button>
+        <button id="adminChangePasswordBtn" type="button" class="ghost-btn">Change Password</button>
+        <button id="adminLogoutBtn" type="button" class="ghost-btn">Logout</button>
+      </nav>
+
+      <section class="panel-grid admin-control-grid">
+        <article class="content-card">
+          <div class="toolbar">
+            <div>
+              <h2>Subject Library</h2>
+              <p class="helper-text no-margin">Add subjects once here, then use them for experiments and faculty allocation.</p>
+            </div>
+          </div>
+
+          <form id="subjectForm" class="form-grid compact-grid" novalidate>
+            <div class="field">
+              <label for="subjectNameInput">New Subject</label>
+              <input id="subjectNameInput" type="text" placeholder="Enter subject name" required />
+            </div>
+            <div class="actions-row">
+              <button type="submit" class="primary-btn">Add Subject</button>
+            </div>
+          </form>
+
+          <div id="subjectLibrary" class="subject-library"></div>
+          <p id="subjectMessage" class="helper-text" role="status" aria-live="polite"></p>
+        </article>
+
+        <article class="content-card">
+          <div class="toolbar">
+            <div>
+              <h2>Faculty Subject Allocation</h2>
+              <p class="helper-text no-margin">Assign exactly which subjects each faculty member is allowed to review.</p>
+            </div>
+          </div>
+
+          <form id="facultySubjectForm" class="form-grid compact-grid" novalidate>
+            <div class="field">
+              <label for="facultySelect">Faculty Account</label>
+              <select id="facultySelect" required>
+                <option value="">Select Faculty</option>
+              </select>
+            </div>
+
+            <div class="field field-span">
+              <label>Assigned Subjects</label>
+              <div id="facultySubjectOptions" class="subject-assignment-grid"></div>
+            </div>
+
+            <div class="actions-row field-span">
+              <button type="submit" class="primary-btn">Save Faculty Access</button>
+            </div>
+          </form>
+
+          <p id="facultySubjectMessage" class="helper-text" role="status" aria-live="polite"></p>
+        </article>
+      </section>
+
+      <p id="adminBanner" class="helper-text" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <div id="adminDrawerOverlay" class="admin-drawer-overlay" aria-hidden="true">
+    <aside class="admin-drawer" role="dialog" aria-modal="true" aria-labelledby="adminDrawerTitle">
+      <div class="admin-drawer-header">
+        <div>
+          <p class="eyebrow">Navigation</p>
+          <h2 id="adminDrawerTitle">Admin Pages</h2>
+        </div>
+        <button id="closeAdminDrawerBtn" type="button" class="ghost-btn">Close</button>
+      </div>
+
+      <nav class="admin-drawer-nav" aria-label="Admin pages">
+        <a class="admin-drawer-link" data-page="overview" href="admin.html">Overview</a>
+        <a class="admin-drawer-link" data-page="experiments" href="admin-experiments.html">Experiments</a>
+        <a class="admin-drawer-link" data-page="access" href="admin-access.html">Subjects & Faculty</a>
+        <a class="admin-drawer-link" data-page="users" href="admin-users.html">Users</a>
+        <a class="admin-drawer-link" data-page="submissions" href="admin-submissions.html">Submissions</a>
+      </nav>
+    </aside>
+  </div>
+
+  <div id="adminPasswordModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="adminPasswordTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Account Security</p>
+          <h2 id="adminPasswordTitle">Change Password</h2>
+        </div>
+        <button id="closeAdminPasswordModalBtn" type="button" class="ghost-btn">Close</button>
+      </div>
+
+      <form id="adminPasswordForm" class="evaluation-form" novalidate>
+        <div class="field">
+          <label for="adminCurrentPasswordInput">Current Password</label>
+          <input id="adminCurrentPasswordInput" type="password" required />
+        </div>
+        <div class="field">
+          <label for="adminNewPasswordInput">New Password</label>
+          <input id="adminNewPasswordInput" type="password" required />
+        </div>
+        <div class="field">
+          <label for="adminConfirmPasswordInput">Confirm New Password</label>
+          <input id="adminConfirmPasswordInput" type="password" required />
+        </div>
+        <div class="actions-row">
+          <button type="submit" class="primary-btn">Save Password</button>
+        </div>
+        <p id="adminPasswordMessage" class="helper-text" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="admin-shell.js"></script>
+  <script src="admin-access.js"></script>
+</body>
+</html>

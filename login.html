@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Experiment Submission System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="auth-shell auth-shell-centered">
+    <section class="auth-window">
+      <div class="auth-window-copy">
+        <p class="eyebrow">Unified Access</p>
+        <h1 id="authHeading">Welcome back!</h1>
+        <p id="authSubheading" class="auth-window-subheading">Login to your account</p>
+        <p id="authDescription" class="auth-window-description">Choose your role, sign in to the correct dashboard, or create a new student or faculty account from the same panel.</p>
+      </div>
+
+      <div class="auth-mode-switch" role="tablist" aria-label="Authentication mode">
+        <button id="showLoginBtn" type="button" class="auth-mode-btn active" aria-selected="true">Sign In</button>
+        <button id="showRegisterBtn" type="button" class="auth-mode-btn" aria-selected="false">Create Account</button>
+      </div>
+
+      <form id="loginForm" class="login-form auth-single-form" novalidate>
+        <div class="field">
+          <label for="loginRoleSelect">Login As</label>
+          <select id="loginRoleSelect" required>
+            <option value="student">Student</option>
+            <option value="faculty">Faculty</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="loginUsernameInput">Username / Roll Number</label>
+          <input id="loginUsernameInput" type="text" placeholder="Your username or roll number" required />
+        </div>
+
+        <div class="field">
+          <label for="loginPasswordInput">Password</label>
+          <input id="loginPasswordInput" type="password" placeholder="Your password" required />
+        </div>
+
+        <button type="submit" class="primary-btn auth-primary-action">Log In</button>
+        <p id="loginMessage" class="helper-text auth-helper-inline" role="status" aria-live="polite"></p>
+        <p class="auth-inline-switch">Don't have an account? <button id="switchToRegisterBtn" type="button" class="auth-inline-btn">Sign up</button></p>
+      </form>
+
+      <form id="registerForm" class="login-form auth-single-form hidden" novalidate>
+        <div class="field">
+          <label for="registerRoleSelect">Create Account As</label>
+          <select id="registerRoleSelect" required>
+            <option value="student">Student</option>
+            <option value="faculty">Faculty</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="registerDisplayNameInput">Full Name</label>
+          <input id="registerDisplayNameInput" type="text" placeholder="Your full name" required />
+        </div>
+
+        <div class="field">
+          <label for="registerUsernameInput">Username / Roll Number</label>
+          <input id="registerUsernameInput" type="text" placeholder="Use roll number for students" required />
+        </div>
+
+        <div class="field">
+          <label for="registerPasswordInput">Password</label>
+          <input id="registerPasswordInput" type="password" placeholder="Create a password" required />
+        </div>
+
+        <button type="submit" class="primary-btn auth-primary-action">Create Account</button>
+        <p id="registerMessage" class="helper-text auth-helper-inline" role="status" aria-live="polite"></p>
+        <p class="auth-inline-switch">Already have an account? <button id="switchToLoginBtn" type="button" class="auth-inline-btn">Sign in</button></p>
+      </form>
+
+      <div class="auth-demo-strip">
+        <div class="auth-demo-card">
+          <p><strong>Admin Demo</strong></p>
+          <p><code>admin</code> / <code>admin123</code></p>
+        </div>
+        <div class="auth-demo-card">
+          <p><strong>Faculty Demo</strong></p>
+          <p><code>faculty</code> / <code>faculty123</code></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

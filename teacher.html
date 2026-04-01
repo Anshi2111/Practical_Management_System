@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faculty Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="dashboard-card">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Academic Review</p>
+          <h1>Faculty Review Dashboard</h1>
+          <p id="facultyIdentity" class="helper-text no-margin"></p>
+        </div>
+        <span class="role-badge faculty-role">Faculty</span>
+      </header>
+
+      <nav class="page-nav" aria-label="Dashboard navigation">
+        <button id="facultyDeleteAccountBtn" type="button" class="danger-btn">Delete Account</button>
+        <button id="facultyChangePasswordBtn" type="button" class="ghost-btn">Change Password</button>
+        <button id="facultyLogoutBtn" type="button" class="ghost-btn">Logout</button>
+      </nav>
+
+      <section class="content-card">
+        <div class="toolbar">
+          <div>
+            <h2>Faculty Filters</h2>
+            <p class="helper-text no-margin">Search by student name, filter by status, and keep evaluated work in a separate section.</p>
+          </div>
+          <button id="facultyExportBtn" type="button" class="primary-btn">Export Excel File</button>
+        </div>
+
+        <div class="faculty-filter-grid">
+          <div class="field">
+            <label for="facultySearchInput">Search Student Name</label>
+            <input id="facultySearchInput" type="search" placeholder="Search student name" />
+          </div>
+          <div class="field">
+            <label for="facultyStatusFilter">Status Filter</label>
+            <select id="facultyStatusFilter">
+              <option value="all">All Statuses</option>
+              <option value="Submitted">Submitted</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Late">Late Only</option>
+              <option value="Evaluated">Evaluated Only</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sortBy">Sort by</label>
+            <select id="sortBy">
+              <option value="rollAsc">Roll Number (Ascending)</option>
+              <option value="rollDesc">Roll Number (Descending)</option>
+              <option value="timeNewest">Submission Time (Newest)</option>
+              <option value="timeOldest">Submission Time (Oldest)</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="facultyBanner" class="helper-text" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel-grid faculty-review-grid">
+        <article class="content-card">
+          <div class="toolbar">
+            <div>
+              <h2>Unchecked Submissions</h2>
+              <p class="helper-text no-margin">Only pending, under review, and late submissions appear here.</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student Name</th>
+                  <th>Roll No</th>
+                  <th>Subject</th>
+                  <th>Experiment No</th>
+                  <th>File</th>
+                  <th>Similarity</th>
+                  <th>Submission Time</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="facultyPendingBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="content-card">
+          <div class="toolbar">
+            <div>
+              <h2>Evaluated Archive</h2>
+              <p class="helper-text no-margin">Evaluated submissions move here automatically after marks are saved.</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student Name</th>
+                  <th>Roll No</th>
+                  <th>Subject</th>
+                  <th>Experiment No</th>
+                  <th>File</th>
+                  <th>Similarity</th>
+                  <th>Submission Time</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="facultyEvaluatedBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <div id="evaluationModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Evaluation Panel</p>
+          <h2 id="modalTitle">Evaluate Submission</h2>
+        </div>
+        <button id="closeModalBtn" type="button" class="ghost-btn">Close</button>
+      </div>
+
+      <p id="modalStudentInfo" class="helper-text no-margin"></p>
+
+      <section class="modal-preview">
+        <h3>Uploaded File</h3>
+        <p id="modalFileName">-</p>
+        <div class="file-actions">
+          <a id="openFileLink" class="primary-link hidden" href="#" target="_blank" rel="noopener noreferrer">Open PDF</a>
+          <a id="downloadFileLink" class="ghost-link hidden" href="#" target="_blank" rel="noopener noreferrer">Download File</a>
+        </div>
+        <p id="fileAccessMessage" class="helper-text no-margin"></p>
+      </section>
+
+      <section class="modal-preview">
+        <h3>Similarity Check</h3>
+        <p id="plagiarismSummaryText" class="helper-text no-margin">-</p>
+      </section>
+
+      <section class="modal-preview">
+        <h3>Deadline and Reupload Access</h3>
+        <div class="form-grid compact-grid">
+          <div class="field">
+            <label for="submissionDeadlineInput">Experiment Deadline</label>
+            <input id="submissionDeadlineInput" type="datetime-local" />
+          </div>
+          <div class="field">
+            <label for="reuploadStateText">Reupload Status</label>
+            <input id="reuploadStateText" type="text" readonly />
+          </div>
+        </div>
+        <div class="actions-row">
+          <button id="saveDeadlineBtn" type="button" class="ghost-btn">Save Deadline</button>
+          <button id="toggleReuploadBtn" type="button" class="primary-btn">Allow Reupload</button>
+        </div>
+        <p id="permissionMessage" class="helper-text" role="status" aria-live="polite"></p>
+      </section>
+
+      <form id="evaluationForm" class="evaluation-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="criterion1">Criterion 1 (0-5)</label>
+            <input id="criterion1" type="number" min="0" max="5" step="1" required />
+          </div>
+          <div class="field">
+            <label for="criterion2">Criterion 2 (0-5)</label>
+            <input id="criterion2" type="number" min="0" max="5" step="1" required />
+          </div>
+          <div class="field">
+            <label for="criterion3">Criterion 3 (0-5)</label>
+            <input id="criterion3" type="number" min="0" max="5" step="1" required />
+          </div>
+          <div class="field">
+            <label for="totalMarks">Total (out of 15)</label>
+            <input id="totalMarks" type="number" value="0" readonly />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="facultyRemarks">Remarks</label>
+          <textarea id="facultyRemarks" rows="4" placeholder="Enter concise academic feedback"></textarea>
+        </div>
+
+        <div class="actions-row">
+          <button id="saveMarksBtn" type="submit" class="primary-btn">Save Marks</button>
+          <button id="deleteSubmissionBtn" type="button" class="danger-btn">Delete Submission</button>
+        </div>
+        <p id="evaluationMessage" class="helper-text" role="status" aria-live="polite"></p>
+        <p id="lockMessage" class="lock-text hidden">Marks locked after submission</p>
+      </form>
+    </div>
+  </div>
+
+  <div id="facultyPasswordModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="facultyPasswordTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Account Security</p>
+          <h2 id="facultyPasswordTitle">Change Password</h2>
+        </div>
+        <button id="closeFacultyPasswordModalBtn" type="button" class="ghost-btn">Close</button>
+      </div>
+
+      <form id="facultyPasswordForm" class="evaluation-form" novalidate>
+        <div class="field">
+          <label for="facultyCurrentPasswordInput">Current Password</label>
+          <input id="facultyCurrentPasswordInput" type="password" required />
+        </div>
+        <div class="field">
+          <label for="facultyNewPasswordInput">New Password</label>
+          <input id="facultyNewPasswordInput" type="password" required />
+        </div>
+        <div class="field">
+          <label for="facultyConfirmPasswordInput">Confirm New Password</label>
+          <input id="facultyConfirmPasswordInput" type="password" required />
+        </div>
+        <div class="actions-row">
+          <button type="submit" class="primary-btn">Save Password</button>
+        </div>
+        <p id="facultyPasswordMessage" class="helper-text" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="teacher.js"></script>
+</body>
+</html>
